@@ -1,0 +1,110 @@
+/* ==========================================================
+   Samagú — movimiento y transiciones
+   Se carga DESPUÉS de samagu-theme.css. Sin librerías.
+   Todo lo animado vive dentro de prefers-reduced-motion:no-preference,
+   y las reglas ".js" solo aplican si el JavaScript está activo.
+   ========================================================== */
+
+/* ---------- Franja "Experiencia en cifras" (reforzada) ---------- */
+.stats-block{margin-top:80px}
+.stats-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:30px}
+.stats-head .section-kicker{margin:0}
+.stats-head p{margin:0;max-width:430px;color:var(--muted);font-size:14px}
+.stats-block .stats-strip{margin-top:0;border-top:2px solid var(--navy)}
+.stat{position:relative}
+.stat strong{font-size:clamp(44px,5.4vw,68px);line-height:1.05;font-variant-numeric:tabular-nums;display:flex;align-items:baseline}
+.stat strong em{font-style:normal;color:var(--navy)}
+.stat strong span{margin-left:2px}
+.stat>span{display:block;margin-top:8px;font-size:12px}
+.stat:after{content:'';display:block;width:44px;height:3px;margin-top:20px;background:var(--blue)}
+
+html{scroll-padding-top:72px}
+
+/* ---------- Barra de progreso, menú y enlace activo ---------- */
+.scroll-progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--blue);transform:scaleX(0);transform-origin:0 50%;z-index:1100;pointer-events:none}
+.site-header{transition:height .35s ease,background-color .35s ease,box-shadow .35s ease}
+.site-header.is-scrolled{height:68px;background:rgba(15,24,35,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(5,12,20,.28)}
+.brand img{transition:width .35s ease}
+.site-header.is-scrolled .brand img{width:186px}
+.main-nav>a:not(.nav-contact){position:relative;padding:6px 0}
+.main-nav>a:not(.nav-contact):after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.main-nav>a:not(.nav-contact):hover:after,.main-nav>a.is-active:after{transform:scaleX(1)}
+.main-nav>a.is-active{color:#fff}
+.nav-contact{transition:background-color .25s,color .25s,transform .25s}
+@media(max-width:700px){
+  .site-header.is-scrolled{height:64px}
+  .site-header.is-scrolled .main-nav{top:64px}
+  .stats-head{display:block}
+  .stats-head p{margin-top:14px}
+  .stats-block{margin-top:56px}
+}
+
+/* ---------- Grilla de proyectos: foto final a lo ancho (sin hueco) ---------- */
+.project-card img{scale:var(--s,1.1);transition:scale .9s cubic-bezier(.2,.7,.2,1)}
+.project-card:hover img{transform:none;--s:1.2}
+.project-overlay h3{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.project-card:hover .project-overlay h3{transform:translateY(-6px)}
+.project-card img{translate:0 var(--py,0px)}
+
+@media (prefers-reduced-motion:no-preference){
+
+  /* ----- Entrada del hero (al cargar) ----- */
+  .js .hero-copy>*{opacity:0;animation:sam-rise 1s cubic-bezier(.2,.7,.2,1) forwards}
+  .js .hero-copy>*:nth-child(1){animation-delay:.10s}
+  .js .hero-copy>*:nth-child(2){animation-delay:.22s}
+  .js .hero-copy>*:nth-child(3){animation-delay:.36s}
+  .js .hero-copy>*:nth-child(4){animation-delay:.50s}
+  .js .hero-copy>*:nth-child(5){animation-delay:.64s}
+  .js .hero-visual{clip-path:inset(0 0 0 100%);animation:sam-wipe 1.4s .25s cubic-bezier(.7,0,.2,1) forwards}
+  .js .hero-bottom{opacity:0;animation:sam-fade 1s .9s ease forwards}
+  .hero-visual{translate:0 var(--hy,0px)}
+  .hero-grid{translate:0 var(--gy,0px)}
+  .visual-tag{animation:sam-float 6s ease-in-out infinite alternate}
+  .hero-actions .btn,.btn-light{transition:transform .3s cubic-bezier(.2,.7,.2,1),background-color .25s,border-color .25s,color .25s,box-shadow .3s}
+  .btn:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(0,0,0,.22)}
+  .btn span{display:inline-block;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+  .btn:hover span,.text-link:hover span{transform:translateX(4px)}
+  .text-link span{display:inline-block;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+
+  /* ----- Aparición al hacer scroll ----- */
+  .js .reveal{opacity:0;transform:translate3d(0,34px,0);transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
+  .js .reveal.in{opacity:1;transform:none}
+  .js .reveal-img{clip-path:inset(0 100% 0 0);transition:clip-path 1.3s cubic-bezier(.7,0,.2,1) var(--d,0ms)}
+  .js .reveal-img.in{clip-path:inset(0)}
+  .js .project-card.reveal-img:not(.in) img{--s:1.4}
+  .js .history-image.reveal-img img{transform:scale(1.18);transition:transform 1.8s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
+  .js .history-image.reveal-img.in img{transform:none}
+
+  /* línea que se dibuja junto a cada título de sección */
+  .section-kicker:before{content:'';display:inline-block;vertical-align:middle;width:0;height:2px;margin-right:0;background:currentColor;transition:width .9s .25s cubic-bezier(.2,.7,.2,1),margin .9s .25s cubic-bezier(.2,.7,.2,1)}
+  .section-kicker.in:before{width:28px;margin-right:12px}
+  html:not(.js) .section-kicker:before{width:28px;margin-right:12px}
+
+  /* ----- Contadores ----- */
+  .js .stat strong>span{display:inline-block;opacity:0;transform:scale(.4) translateY(8px);transition:opacity .5s,transform .6s cubic-bezier(.3,1.6,.5,1)}
+  .js .stat strong.done>span{opacity:1;transform:none}
+  .js .stat:after{transform:scaleX(0);transform-origin:0 50%;transition:transform 1.4s .35s cubic-bezier(.2,.7,.2,1)}
+  .js .stat.in:after{transform:scaleX(1)}
+
+  /* ----- Interacciones (hover) ----- */
+  .service-card{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,background-color .45s}
+  .service-card:hover{transform:translateY(-8px);box-shadow:0 22px 44px rgba(15,24,35,.16);z-index:2}
+  .service-icon{transition:background-color .35s,color .35s,transform .45s cubic-bezier(.2,.7,.2,1)}
+  .service-card:hover .service-icon{background:var(--blue);color:#fff;transform:rotate(-6deg) scale(1.06)}
+  .team-card{transition:transform .4s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .4s}
+  .team-card:hover{transform:translateY(-6px);border-color:var(--blue);box-shadow:0 16px 34px rgba(15,24,35,.1)}
+  .sector-list>div{transition:padding-left .4s cubic-bezier(.2,.7,.2,1),background-color .4s}
+  .sector-list>div:hover{padding-left:14px;background:rgba(255,255,255,.04)}
+  .sector-list i{transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+  .sector-list>div:hover i{transform:translate(4px,-4px)}
+  .values-list span{transition:padding-left .35s cubic-bezier(.2,.7,.2,1),color .3s}
+  .values-list span:hover{padding-left:8px;color:var(--blue-dark)}
+  .footer-links a{transition:color .25s}
+  .stat{transition:background-color .4s}
+  .stat:hover{background:rgba(0,152,224,.045)}
+
+  @keyframes sam-rise{from{opacity:0;transform:translate3d(0,30px,0)}to{opacity:1;transform:none}}
+  @keyframes sam-wipe{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+  @keyframes sam-fade{to{opacity:1}}
+  @keyframes sam-float{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+}

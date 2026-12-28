@@ -19,3 +19,8 @@ NOTAS:
 - Los perfiles del equipo se basan en la información del dossier; se muestran iniciales en lugar de fotografías individuales para evitar asociar imágenes sin confirmar.
 - No se añadieron redes sociales ni formularios falsos. Los enlaces de correo y teléfono funcionan como contacto directo.
 - Antes de publicar, confirme que el dossier PDF y todas las imágenes de la carpeta images se encuentren en el servidor.
+
+ACTUALIZACIÓN (movimiento y limpieza)
+- Nuevos: css/samagu-motion.css y js/samagu-motion.js (animaciones al hacer scroll, contadores, menú dinámico).
+- index.html enlaza ambos archivos; sin librerías externas.
+- Los archivos sin uso de la plantilla anterior están en _archivo/ (no es necesario subir esa carpeta).
