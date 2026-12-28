@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://app.constructorasamagu.com/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://app.constructorasamagu.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://app.constructorasamagu.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://app.constructorasamagu.com/"/>
+  </url>
+  <url>
+    <loc>https://app.constructorasamagu.com/en/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://app.constructorasamagu.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://app.constructorasamagu.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://app.constructorasamagu.com/"/>
+  </url>
+  <url>
+    <loc>https://app.constructorasamagu.com/images/Samagu_Services_Medical.pdf</loc>
+  </url>
+  <url>
+    <loc>https://app.constructorasamagu.com/images/Samagu_Servicios_Industria_Dispositivos_Medicos.pdf</loc>
+  </url>
+  <url>
+    <loc>https://app.constructorasamagu.com/images/Samagu_Company_Dossier_2026.pdf</loc>
+  </url>
+</urlset>
